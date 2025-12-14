@@ -1,8 +1,8 @@
 import { useState } from "react";
 
 export function Login({ onLogin }: { onLogin: (tok: string) => void }) {
-    const [username, setUsername] = useState("admin");
-    const [password, setPassword] = useState("admin");
+    const [username, setUsername] = useState("");
+    const [password, setPassword] = useState("");
 
     const handleLogin = async () => {
         const res = await fetch("http://localhost:8000/login", {

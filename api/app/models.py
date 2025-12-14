@@ -1,5 +1,6 @@
 from sqlalchemy import Column, Integer, String, Enum as SQLEnum
 from .database import Base
+from pydantic import BaseModel
 
 class Client(Base):
     __tablename__ = "clients"
@@ -8,3 +9,7 @@ class Client(Base):
     email = Column(String, unique=True, index=True)
     phone = Column(String)
     status = Column(SQLEnum("prospect", "actif", name="status_enum"), default="prospect")
+    
+class LoginPayload(BaseModel):
+    username: str
+    password: str

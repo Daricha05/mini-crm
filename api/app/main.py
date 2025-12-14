@@ -1,3 +1,4 @@
+from app.models import LoginPayload
 from fastapi import FastAPI, Depends, HTTPException
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 from fastapi.middleware.cors import CORSMiddleware
@@ -28,8 +29,8 @@ def verify_token(credentials: HTTPAuthorizationCredentials = Depends(security)):
 app.include_router(clients.router, dependencies=[Depends(verify_token)])
 
 @app.post("/login")
-def login(username: str, password: str):
-    if username == "admin" and password == "admin":
-        token = jwt.encode({"sub": username}, SECRET_KEY, algorithm="HS256")
+def login(payload: LoginPayload):
+    if payload.username == "admin" and payload.password == "admin":
+        token = jwt.encode({"sub": payload.username}, SECRET_KEY, algorithm="HS256")
         return {"access_token": token}
     raise HTTPException(status_code=401, detail="Identifiants invalides")
